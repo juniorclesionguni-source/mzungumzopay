@@ -1,5 +1,7 @@
 # MzungumzoPay
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/juniorclesionguni-source/mzungumzopay)
+
 Carteira digital moçambicana — MVP construído como PWA em React (Vite + TypeScript).
 Arquitetura **mock-first**: toda a "lógica de backend" vive num `WalletContext` persistido
 em `localStorage`, pronta a ser substituída por uma API real e integrações de pagamento.
@@ -53,7 +55,13 @@ O `base: './'` no `vite.config.ts` garante caminhos relativos para alojamento es
 
 ## Deploy no Render (Static Site)
 
-1. Faça push do projeto para um repositório no GitHub.
+**Via mais rápida (um clique):** carregue no botão *Deploy to Render* no topo deste
+README — abre o Render já apontado a este repositório e ao `render.yaml`. Faça login,
+**Approve / Apply** e em ~2 min a app fica online.
+
+Em alternativa, passo a passo:
+
+1. O projeto já está no GitHub: <https://github.com/juniorclesionguni-source/mzungumzopay>.
 2. No [Render](https://render.com), clique **New → Blueprint** e ligue o repositório.
    O Render deteta automaticamente o `render.yaml`.
    - Build: `npm install && npm run build`
