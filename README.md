@@ -2,6 +2,8 @@
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/juniorclesionguni-source/mzungumzopay)
 
+**App em produção:** <https://juniorclesionguni-source.github.io/mzungumzopay/>
+
 Carteira digital moçambicana — MVP construído como PWA em React (Vite + TypeScript).
 Arquitetura **mock-first**: toda a "lógica de backend" vive num `WalletContext` persistido
 em `localStorage`, pronta a ser substituída por uma API real e integrações de pagamento.
