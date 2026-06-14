@@ -9,7 +9,7 @@ import type {
 
 export const seedUser: User = {
   id: 'u-001',
-  name: 'Clesio Antonio',
+  name: 'Maria Tembe',
   phone: '+258 84 123 4567',
   linkedAccounts: { 'M-Pesa': true, mKesh: true },
 }
@@ -99,7 +99,7 @@ export const seedXitique: XitiqueGroup[] = [
     frequency: 'Mensal',
     nextRecipientIndex: 2,
     members: [
-      { id: 'm-1', name: 'Clesio Antonio', paid: true },
+      { id: 'm-1', name: 'Maria Tembe', paid: true },
       { id: 'm-2', name: 'Fatima Nhantumbo', paid: true },
       { id: 'm-3', name: 'Anselmo Macuacua', paid: false },
       { id: 'm-4', name: 'Celia Mondlane', paid: false },
@@ -113,7 +113,7 @@ export const seedXitique: XitiqueGroup[] = [
     frequency: 'Mensal',
     nextRecipientIndex: 0,
     members: [
-      { id: 'm-5', name: 'Clesio Antonio', paid: false },
+      { id: 'm-5', name: 'Maria Tembe', paid: false },
       { id: 'm-6', name: 'Jorge Sitoe', paid: true },
       { id: 'm-7', name: 'Rui Tembe', paid: false },
     ],

@@ -14,7 +14,7 @@ export default function XitiqueCreate() {
   const [contribution, setContribution] = useState('')
   const [currency, setCurrency] = useState<Currency>('MZN')
   const [frequency, setFrequency] = useState<'Semanal' | 'Mensal'>('Mensal')
-  const [membersText, setMembersText] = useState('Clesio Antonio')
+  const [membersText, setMembersText] = useState('Maria Tembe')
 
   const amount = parseFloat(contribution) || 0
   const memberNames = membersText
@@ -99,7 +99,7 @@ export default function XitiqueCreate() {
           rows={4}
           value={membersText}
           onChange={(e) => setMembersText(e.target.value)}
-          placeholder={'Clesio Antonio\nFatima Nhantumbo'}
+          placeholder={'Maria Tembe\nFatima Nhantumbo'}
           style={{ resize: 'vertical' }}
         />
       </div>
