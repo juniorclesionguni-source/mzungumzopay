@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mzungumzopay
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    # SPA fallback so client-side routes resolve to the app entry.
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
