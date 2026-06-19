@@ -20,12 +20,12 @@ export type TransactionType = 'sent' | 'received'
 export interface Transaction {
   id: string
   type: TransactionType
-  // Counterparty name (recipient for sent, payer for received)
   party: string
   amount: number
   currency: Currency
   date: string // ISO string
   note?: string
+  contactId?: string // optional, for "repeat payment"
 }
 
 export interface XitiqueMember {
@@ -40,7 +40,6 @@ export interface XitiqueGroup {
   contribution: number
   currency: Currency
   members: XitiqueMember[]
-  // index into members for whoever receives the pot this round
   nextRecipientIndex: number
   frequency: 'Semanal' | 'Mensal'
 }

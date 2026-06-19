@@ -6,6 +6,8 @@ import App from './App'
 import { WalletProvider } from './context/WalletContext'
 import { ToastProvider } from './context/ToastContext'
 import { ThemeProvider } from './context/ThemeContext'
+import { LanguageProvider } from './context/LanguageContext'
+import { PinProvider } from './context/PinContext'
 import './index.css'
 
 registerSW({ immediate: true })
@@ -14,11 +16,15 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
       <ThemeProvider>
-        <WalletProvider>
-          <ToastProvider>
-            <App />
-          </ToastProvider>
-        </WalletProvider>
+        <LanguageProvider>
+          <PinProvider>
+            <WalletProvider>
+              <ToastProvider>
+                <App />
+              </ToastProvider>
+            </WalletProvider>
+          </PinProvider>
+        </LanguageProvider>
       </ThemeProvider>
     </HashRouter>
   </StrictMode>,

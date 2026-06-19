@@ -60,6 +60,7 @@ interface WalletContextValue extends PersistedState {
     amount: number
     currency: Currency
     note?: string
+    contactId?: string
   }) => void
   receiveMoney: (input: {
     party: string
@@ -96,46 +97,55 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const value = useMemo<WalletContextValue>(() => {
     return {
       ...state,
-      sendMoney: ({ party, amount, currency, note }) =>
-        setState((s) => ({
-          ...s,
-          balances: {
-            ...s.balances,
-            [currency]: s.balances[currency] - amount,
-          },
-          transactions: [
-            {
-              id: newId('t'),
-              type: 'sent',
-              party,
-              amount,
-              currency,
-              date: new Date().toISOString(),
-              note,
+      sendMoney: ({ party, amount, currency, note, contactId }) =>
+        setState((s) => {
+          // Defensive guard — reject invalid / insufficient amounts
+          if (!Number.isFinite(amount) || amount <= 0) return s
+          if (amount > s.balances[currency]) return s
+          return {
+            ...s,
+            balances: {
+              ...s.balances,
+              [currency]: s.balances[currency] - amount,
             },
-            ...s.transactions,
-          ],
-        })),
+            transactions: [
+              {
+                id: newId('t'),
+                type: 'sent',
+                party,
+                amount,
+                currency,
+                date: new Date().toISOString(),
+                note,
+                contactId,
+              },
+              ...s.transactions,
+            ],
+          }
+        }),
       receiveMoney: ({ party, amount, currency, note }) =>
-        setState((s) => ({
-          ...s,
-          balances: {
-            ...s.balances,
-            [currency]: s.balances[currency] + amount,
-          },
-          transactions: [
-            {
-              id: newId('t'),
-              type: 'received',
-              party,
-              amount,
-              currency,
-              date: new Date().toISOString(),
-              note,
+        setState((s) => {
+          if (!Number.isFinite(amount) || amount <= 0) return s
+          return {
+            ...s,
+            balances: {
+              ...s.balances,
+              [currency]: s.balances[currency] + amount,
             },
-            ...s.transactions,
-          ],
-        })),
+            transactions: [
+              {
+                id: newId('t'),
+                type: 'received',
+                party,
+                amount,
+                currency,
+                date: new Date().toISOString(),
+                note,
+              },
+              ...s.transactions,
+            ],
+          }
+        }),
       joinXitique: (group) =>
         setState((s) => ({
           ...s,
@@ -147,6 +157,22 @@ export function WalletProvider({ children }: { children: ReactNode }) {
           if (!group) return s
           const member = group.members.find((m) => m.id === memberId)
           if (!member || member.paid) return s
+          // Defensive: reject if insufficient balance
+          if (group.contribution > s.balances[group.currency]) return s
+
+          const updatedMembers = group.members.map((m) =>
+            m.id === memberId ? { ...m, paid: true } : m,
+          )
+          const allPaid = updatedMembers.every((m) => m.paid)
+
+          // When every member has paid, advance to next recipient and reset
+          const nextMembers = allPaid
+            ? updatedMembers.map((m) => ({ ...m, paid: false }))
+            : updatedMembers
+          const nextRecipientIndex = allPaid
+            ? (group.nextRecipientIndex + 1) % group.members.length
+            : group.nextRecipientIndex
+
           return {
             ...s,
             balances: {
@@ -156,12 +182,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
             xitique: s.xitique.map((g) =>
               g.id !== groupId
                 ? g
-                : {
-                    ...g,
-                    members: g.members.map((m) =>
-                      m.id === memberId ? { ...m, paid: true } : m,
-                    ),
-                  },
+                : { ...g, members: nextMembers, nextRecipientIndex },
             ),
             transactions: [
               {

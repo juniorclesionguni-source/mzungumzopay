@@ -27,3 +27,13 @@ export function formatDate(iso: string): string {
     minute: '2-digit',
   })
 }
+
+export function groupKey(iso: string): string {
+  const now = new Date()
+  const d = new Date(iso)
+  const diffDays = Math.floor((now.getTime() - d.getTime()) / 86400000)
+  if (diffDays === 0) return 'Hoje'
+  if (diffDays === 1) return 'Ontem'
+  if (diffDays <= 7) return 'Esta semana'
+  return d.toLocaleDateString('pt-PT', { month: 'long', year: 'numeric' })
+}
